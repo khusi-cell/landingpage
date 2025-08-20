@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>IQ Dukan - Kirana Store</title>
+  <style>
+    * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #fefefe;
+  color: #333;
+}
+
+header {
+  background-color: #2c3e50;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+header nav a {
+  color: white;
+  margin: 0 15px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.hero {
+  padding: 60px 20px;
+  text-align: center;
+  background-color: #f39c12;
+  color: white;
+}
+
+.hero button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  background: #2c3e50;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.items-section {
+  padding: 40px 20px;
+  background-color: #ecf0f1;
+}
+
+.items-section ul {
+  list-style: none;
+  margin-top: 20px;
+  padding: 0;
+}
+
+.items-section li {
+  background: white;
+  padding: 10px 15px;
+  margin-bottom: 10px;
+  border-radius: 5px;
+}
+
+footer {
+  background-color: #2c3e50;
+  color: white;
+  text-align: center;
+  padding: 15px;
+}
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>IQ Dukan</h1>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#items">Items</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <h2>Welcome to IQ Dukan</h2>
+    <p>Sabzi, Masale, Snacks  Sab Kuch Milega Yahaan!</p>
+    <button onclick="showItems()">View Grocery List</button>
+  </section>
+
+  <section class="items-section" id="items">
+    <h2>Available Items</h2>
+    <ul id="itemList">
+      <!-- Items will be injected by JS -->
+    </ul>
+  </section>
+
+  <footer id="contact">
+    <p> Call Us: 7667657896 |  Location: Near Main Bazaar, Sasaram</p>
+  </footer>
+
+  <script >function showItems() {
+  const items = [
+    "Aata (Wheat Flour)",
+    "Chawal (Rice)",
+    "Dal (Lentils)",
+    "Sugar",
+    "Tea Powder",
+    "Cooking Oil",
+    "Salt",
+    "Spices (Masale)",
+    "Biscuits",
+    "Toothpaste",
+    "Soap",
+    "Shampoo"
+  ];
+
+  const itemList = document.getElementById("itemList");
+  itemList.innerHTML = ""; // Clear if already populated
+
+  items.forEach(item => {
+    const li = document.createElement("li");
+    li.textContent = item;
+    itemList.appendChild(li);
+  });
+}
+</script>
+</body>
+</html>
